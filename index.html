@@ -1,116 +1,165 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>banû — Building what's next</title>
-    <meta name="description" content="banû is an idea accelerator within Clove Robotics. We explore emerging technologies and turn promising ideas into working prototypes.">
-    <link rel="icon" href="Images/mark-cyan.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banu — Building what's next</title>
+  <meta name="description" content="Banu is a technology idea accelerator within Clove Robotics. We explore ideas across disciplines and build prototypes to test them.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="imprint.css">
+  <script src="imprint.js" defer></script>
 </head>
 <body id="top">
-    <a href="#main" class="skip">Skip to content</a>
-    <header class="bar shell">
-        <a class="brand" href="#top" aria-label="banû home">
-            <img src="Images/mark.png" width="360" height="511" alt="">banû
-        </a>
-        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
-        <nav id="nav" aria-label="Main">
-            <a href="#about">About</a>
-            <a href="innovations.html">Initiatives</a>
-            <a href="#approach">Approach</a>
-        </nav>
-        <a class="contact" href="#contact">Get in touch <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
-    </header>
-    <main id="main">
-        <section class="hero shell" aria-labelledby="motto">
-            <div class="intro">
-                <h1 id="motto">Building<br> what's next</h1>
-                <p>banû is an idea accelerator within Clove Robotics. We explore emerging technologies and turn promising ideas into prototypes.</p>
-            </div>
-            <figure class="study" aria-label="Form studies">
-                <img src="Images/refraction.webp" data-title="Refraction" width="1254" height="1254" fetchpriority="high" alt="Twisting stack of translucent turquoise glass sheets">
-                <img src="Images/continuity.webp" data-title="Continuity" width="1254" height="1254" fetchpriority="low" alt="Loop of fine silver wires with a turquoise strand" hidden>
-                <img src="Images/assembly.webp" data-title="Assembly" width="1254" height="1254" fetchpriority="low" alt="Separated layers of polished metal and aqua glass" hidden>
-            </figure>
-            <a class="scroll" href="#about"><svg class="arrow down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg> Scroll to explore</a>
-            <div class="controls" role="group" aria-label="Browse form studies" hidden>
-                <span aria-live="polite" aria-atomic="true">
-                    <span class="number">Fig. 01</span>
-                    <span class="dash"></span>
-                    <span class="title">Refraction</span>
-                </span>
-                <button aria-label="Previous form study"><svg class="arrow left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
-                <button aria-label="Next form study"><svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
-            </div>
-        </section>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M2 12h19M12 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="bar">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Banu home"><img src="assets/mark.png" width="360" height="511" alt="">Banu</a>
+      <button type="button" class="menu" aria-controls="navigation" aria-expanded="false">Menu<span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#approach">Approach</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#contact">Get in touch <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="motto">
+      <div class="intro">
+        <h1 id="motto">Building<br> what’s next</h1>
+        <p>Banu is a technology idea accelerator<br> within Clove Robotics.</p>
+      </div>
+      <canvas id="imprint" aria-hidden="true"></canvas>
+      <a class="scroll" href="#about"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>Scroll to explore</a>
+    </section>
 
-        <section class="about shell" id="about">
-            <p class="label">About banû</p>
-            <div>
-                <h2>We give early ideas a place to take shape.</h2>
-                <p>We started with a problem in rescue work. How do you map a smoke-filled room when the equipment has to travel with the person walking into it?</p>
-                <p>That question brought us to environmental sensing and edge computing. Today, within Clove Robotics, we apply the same approach to new fields. We pick a hard constraint and build a prototype to test it.</p>
-                <a class="line-link" href="https://cloverobots.com/companies/">Meet Clove Robotics <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
-            </div>
-        </section>
-
-        <section class="project shell">
-            <div>
-                <p class="label">Featured initiative</p>
-                <h2>Resku</h2>
-                <p>Resku brings together spatial mapping, thermal sensing and responder telemetry to help rescue teams navigate buildings in low visibility.</p>
-                <a class="line-link" href="Products/resku.html">Explore Resku <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
-            </div>
-            <figure class="scan">
-                <img loading="lazy" src="Images/interior.webp" alt="Point cloud illustration of a staircase and mezzanine inside an industrial building">
-                <figcaption>Conceptual LiDAR visualization</figcaption>
-            </figure>
-        </section>
-
-        <section class="approach shell" id="approach">
-            <div>
-                <p class="label">Approach</p>
-                <h2>From idea<br>to prototype</h2>
-                <a class="line-link" href="engineering.html">Our engineering <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
-            </div>
-            <div class="rows">
-                <details>
-                    <summary>Find the question</summary>
-                    <p>Start with a specific situation. In a smoke-filled building, what does a responder need to know before taking the next step?</p>
-                </details>
-                <details>
-                    <summary>Test the assumption</summary>
-                    <p>Isolate the hardest part of the idea. For indoor mapping, that could mean checking how a sensor interprets a stairwell when the view is obscured.</p>
-                </details>
-                <details>
-                    <summary>Build a prototype</summary>
-                    <p>Connect the parts in a working model. A map on a laptop is a start. Can the same calculation run on the device a responder carries?</p>
-                </details>
-                <details>
-                    <summary>Learn from the limits</summary>
-                    <p>Try the prototype under different constraints. Use the gaps between expected and observed behavior to decide what to change, revisit or set aside.</p>
-                </details>
-            </div>
-        </section>
-    </main>
-    <footer class="shell" id="contact">
-        <p class="label">Contact</p>
-        <h2>Get in touch</h2>
-        <p>Reach banû through Clove Robotics.</p>
-        <a class="line-link" href="mailto:hello@cloverobots.com?subject=ban%C3%BB">hello@cloverobots.com <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
-        <div class="baseline">
-            <div class="footer-brand">
-                <a class="brand" href="#top" aria-label="banû home">
-                    <img src="Images/mark.png" width="360" height="511" alt="">banû
-                </a>
-                <a class="endorsement" href="https://cloverobots.com/" aria-label="a Clove company">
-                    a <img src="Images/clove-wordmark-ink-mono.svg" alt="Clove"> company
-                </a>
-            </div>
-            <a href="#top">Back to top <svg class="arrow up" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+    <section class="about wrap split" id="about" aria-labelledby="about-title">
+      <div class="about-side"><h2 class="label" id="about-title">About Banu</h2><canvas id="transition" aria-hidden="true"></canvas></div>
+      <div>
+        <p class="statement">We bring ideas from different fields together and build prototypes to see what works.</p>
+        <div class="about-copy">
+          <p>What happens when software built for a desktop has to run on a handheld device? Suddenly the design depends on the weight of a battery.</p>
+          <p>We look for questions like this across technology disciplines. Within Clove Robotics, we design experiments to find out which ideas are worth developing further.</p>
         </div>
-    </footer>
+        <a class="link" href="https://cloverobots.com/companies/" target="_blank" rel="noopener">Meet Clove Robotics <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="method wrap" id="approach" aria-labelledby="approach-title">
+      <h2 class="label" id="approach-title">Approach</h2>
+      <div class="method-grid">
+        <div class="method-art">
+          <h3>From idea<br>to prototype</h3>
+          <canvas id="process" aria-hidden="true"></canvas>
+        </div>
+        <div class="steps">
+          <details name="step" open>
+            <summary><span>01</span>Find the question</summary>
+            <p>Start with someone trying to do something difficult. What gets in the way? Narrow the problem until there’s a question we can answer with a test.</p>
+          </details>
+          <details name="step">
+            <summary><span>02</span>Test the assumption</summary>
+            <p>Identify what has to be true for the idea to work. If the design depends on a calculation running on a small device, try it on that device first.</p>
+          </details>
+          <details name="step">
+            <summary><span>03</span>Build a prototype</summary>
+            <p>Connect the parts in a working model. A prototype lets us see where the pieces interact in ways we couldn’t predict from separate tests.</p>
+          </details>
+          <details name="step">
+            <summary><span>04</span>Learn from the limits</summary>
+            <p>Change the conditions, one at a time. The gap between what we expected and what we observed tells us what to refine, revisit or set aside.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="initiatives" class="work wrap" aria-labelledby="work-title">
+      <h2 class="label" id="work-title">Initiatives</h2>
+      <article class="project">
+        <div>
+          <h3>Resku</h3>
+          <p>How do you map a room you can’t see?</p>
+          <p>Resku brings together spatial mapping, thermal sensing and responder telemetry to help rescue teams navigate buildings in low visibility.</p>
+          <a class="link" href="#resku" aria-haspopup="dialog">Explore Resku <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure>
+          <img src="assets/interior.webp" width="1200" height="800" alt="A point cloud showing stairs and a mezzanine inside a building">
+          <figcaption>Conceptual LiDAR visualization</figcaption>
+        </figure>
+      </article>
+      <div class="questions split">
+        <h3>Open questions</h3>
+        <div>
+          <p>Ideas for future experiments</p>
+          <dl>
+            <dt>Environmental sensing</dt>
+            <dd>How could a portable sensor tell whether the air changed or the sensor moved?</dd>
+            <dt>Edge computing</dt>
+            <dd>Which details could a device leave out of a 3D map to save power while keeping the features people need to navigate?</dd>
+            <dt>Autonomous telemetry</dt>
+            <dd>When a connection returns, how should a device choose which readings to send first?</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer aria-label="Banu contact">
+    <div class="signoff">
+      <div class="seal">
+        <canvas id="close-mark" aria-hidden="true"></canvas>
+        <img src="assets/mark.png" width="360" height="511" alt="Banu">
+      </div>
+      <p>Building what’s next</p>
+    </div>
+    <div id="contact" class="base wrap">
+      <div class="endorsement">
+        <a class="brand" href="#top" aria-label="Banu home, back to top"><img src="assets/mark.png" width="360" height="511" alt="">Banu</a>
+        <a class="clove" href="https://cloverobots.com/" aria-label="a Clove company" target="_blank" rel="noopener">a <img src="assets/clove.svg" width="542" height="188" alt="Clove"> company</a>
+      </div>
+      <div class="reach">
+        <a class="email" href="mailto:hello@cloverobots.com?subject=Banu">hello@cloverobots.com</a>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="resku" aria-labelledby="resku-title">
+    <div class="dialog-header wrap">
+      <button type="button" autofocus><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg> All initiatives</button>
+      <button type="button" class="close" aria-label="Close Resku"><span></span></button>
+    </div>
+    <article class="detail wrap">
+      <div class="detail-intro">
+        <h2 id="resku-title">Resku</h2>
+        <p>In a structural fire or a collapsed building, a responder may have little visibility, no GPS signal and an unreliable connection to the team outside.</p>
+        <p>Resku explores how to build a local map as a responder moves, then place thermal readings and responder data in the same frame of reference.</p>
+      </div>
+      <div class="systems">
+        <h3 class="label">System architecture</h3>
+        <svg class="diagram" viewBox="0 0 500 220" role="img" aria-label="LiDAR, thermal and vital signs feed the edge processor, which connects to the radio mesh.">
+          <g fill="none" stroke="currentColor" stroke-width="1.25">
+            <path d="M95 32h38q24 0 24 24v30q0 24 24 24h34M95 110h120M95 188h38q24 0 24-24v-30q0-24 24-24M349 110h36"/>
+          </g>
+          <circle cx="157" cy="110" r="5" fill="var(--accent)"/>
+          <text x="0" y="38">LiDAR</text><text x="0" y="116">Thermal</text><text x="0" y="194">Vitals</text>
+          <text x="226" y="116">Edge processor</text><text x="398" y="116">Radio mesh</text>
+        </svg>
+        <dl>
+          <dt>LiDAR mapping</dt><dd>Laser measurements form a cloud of points. By comparing successive scans, the system estimates its position as it builds a map of the interior.</dd>
+          <dt>Thermal sensing</dt><dd>Long-wave infrared sensors register heat patterns. Aligning those readings with the map places each heat source in the room.</dd>
+          <dt>Responder telemetry</dt><dd>Biometric sensors collect vital signs so the team can interpret changes in a responder’s condition alongside changes in the surroundings.</dd>
+          <dt>Edge processing</dt><dd>An onboard field-programmable gate array (FPGA) processes measurements locally, without relying on a cloud connection.</dd>
+          <dt>Radio mesh</dt><dd>Nearby radio nodes can relay spatial and biometric data to one another when a wall blocks a direct connection.</dd>
+        </dl>
+        <a class="link" href="#contact">Get in touch <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+  </dialog>
 </body>
 </html>
