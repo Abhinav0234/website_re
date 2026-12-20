@@ -1,61 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Innovations | banû</title>
-    <link rel="icon" type="image/png" href="Images/banuFavicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Initiatives — banû</title>
+    <meta name="description" content="Explore Resku, banû’s rescue engineering initiative, and open questions in sensing, telemetry and edge computing.">
+    <link rel="icon" href="Images/mark-cyan.png" type="image/png">
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
-<body>
-
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo-link">
-                <img src="Images/banuText.png" alt="banû logo" class="logo-img">
-            </a>
-            <nav class="nav-links">
-                <a href="index.html">Overview</a>
-                <a href="innovations.html" class="active">Innovations</a>
-                <a href="engineering.html">Engineering</a>
-            </nav>
-        </div>
+<body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="bar shell">
+        <a class="brand" href="index.html" aria-label="banû home">
+            <img src="Images/mark.png" width="360" height="511" alt="">banû
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+        <nav id="nav" aria-label="Main">
+            <a href="index.html#about">About</a>
+            <a href="innovations.html" aria-current="page">Initiatives</a>
+            <a href="index.html#approach">Approach</a>
+        </nav>
+        <a class="contact" href="#contact">Get in touch <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
     </header>
-
-    <main class="page-header">
-        <div class="container">
-            <span class="badge">System Architecture</span>
-            <h1>Deployed Hardware Lineup</h1>
-            
-            <div class="systems-grid">
-                <div class="system-card">
-                    <div>
-                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
-                            <img src="Images/reskuLogo.png" alt="Resku Logo" style="height: 40px; width: auto;">
-                            <span class="system-tag" style="margin: 0;">Tactical Response</span>
-                        </div>
-                        <h3>Resku</h3>
-                        <p>An integrated LiDAR and edge-processing suite built for emergency rescue operations. Generates real-time 3D spatial models in zero-visibility buildings while tracking vital health telemetry.</p>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.5rem;">
-                        <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em;">Status: Active Deployment</span>
-                        <a href="Products/resku.html" class="btn btn-primary">System Specs</a>
-                    </div>
-                </div>
+    <main id="main">
+        <section class="page-head shell">
+            <h1>Initiatives</h1>
+            <p>Our work in rescue technology started with a question about visibility. It led us to explore how machines sense and interpret their surroundings.</p>
+        </section>
+        <section class="project shell">
+            <div>
+                <p class="label">Featured initiative</p>
+                <h2>Resku</h2>
+                <p>Resku brings together spatial mapping, thermal sensing and responder telemetry to help rescue teams navigate buildings in low visibility.</p>
+                <a class="line-link" href="Products/resku.html">Explore Resku <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
             </div>
-        </div>
+            <figure class="scan">
+                <img loading="lazy" src="Images/interior.webp" alt="Point cloud illustration of a staircase and mezzanine inside an industrial building">
+                <figcaption>Conceptual LiDAR visualization</figcaption>
+            </figure>
+        </section>
+        <section class="approach shell">
+            <div>
+                <p class="label">Exploration</p>
+                <h2>Open questions</h2>
+                <p>Ideas for future experiments, drawn from the constraints of working in the field.</p>
+            </div>
+            <div class="rows">
+                <details>
+                    <summary>Environmental sensing</summary>
+                    <p>How could a portable sensor distinguish a change in the air from a change in its own position?</p>
+                </details>
+                <details>
+                    <summary>Edge computing</summary>
+                    <p>Which parts of a 3D map could a device discard to save power while keeping the features people need to navigate?</p>
+                </details>
+                <details>
+                    <summary>Autonomous telemetry</summary>
+                    <p>When a connection drops, how should a device choose which readings to send first once the link returns?</p>
+                </details>
+                <a class="line-link" href="engineering.html">Explore our engineering <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+            </div>
+        </section>
     </main>
-
-    <footer>
-        <div class="container footer-container">
-            <img src="Images/banuText.png" alt="banû logo" class="footer-logo">
-            <p>&copy; 2026 banû. All rights reserved.</p>
+    <footer class="shell" id="contact">
+        <p class="label">Contact</p>
+        <h2>Get in touch</h2>
+        <p>Reach banû through Clove Robotics.</p>
+        <a class="line-link" href="mailto:hello@cloverobots.com?subject=ban%C3%BB">hello@cloverobots.com <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+        <div class="baseline">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="banû home">
+                    <img src="Images/mark.png" width="360" height="511" alt="">banû
+                </a>
+                <a class="endorsement" href="https://cloverobots.com/" aria-label="a Clove company">
+                    a <img src="Images/clove-wordmark-ink-mono.svg" alt="Clove"> company
+                </a>
+            </div>
+            <a href="#top">Back to top <svg class="arrow up" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

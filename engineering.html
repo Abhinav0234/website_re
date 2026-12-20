@@ -1,71 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering @ banû</title>
-    <link rel="icon" type="image/png" href="Images/banuFavicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Engineering — banû</title>
+    <meta name="description" content="Explore the sensor arrays, edge processing and wireless telemetry behind banû’s rescue engineering work.">
+    <link rel="icon" href="Images/mark-cyan.png" type="image/png">
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
-<body>
-
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo-link">
-                <img src="Images/banuText.png" alt="banû logo" class="logo-img">
-            </a>
-            <nav class="nav-links">
-                <a href="index.html">Overview</a>
-                <a href="innovations.html">Innovations</a>
-                <a href="engineering.html" class="active">Engineering</a>
-            </nav>
-        </div>
+<body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="bar shell">
+        <a class="brand" href="index.html" aria-label="banû home">
+            <img src="Images/mark.png" width="360" height="511" alt="">banû
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+        <nav id="nav" aria-label="Main">
+            <a href="index.html#about">About</a>
+            <a href="innovations.html">Initiatives</a>
+            <a href="index.html#approach">Approach</a>
+        </nav>
+        <a class="contact" href="#contact">Get in touch <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
     </header>
-
-    <main class="page-header">
-        <div class="container">
-            <span class="badge">Hardware & Systems Engineering</span>
-            <h1>Engineering @ banû</h1>
-            <p style="color: #94a3b8; font-size: 1.15rem; max-width: 800px; font-weight: 300;">
-                We design custom sensor hardware, FPGA-accelerated edge inference engines, and spatial SLAM algorithms from the silicon level up to operate without cloud or GPS connectivity.
-            </p>
-
-            <!-- Interactive Schematic Canvas -->
-            <div class="diagram-container">
-                <div class="diagram-header">
-                    <span class="diagram-title">Resku // Hardware Breadboard & Sensor Bus Topology</span>
-                    <span class="diagram-title" style="color: #4898ab;">Real-Time Telemetry Feed</span>
+    <main id="main">
+        <section class="page-head shell">
+            <h1>Engineering</h1>
+            <p>Our engineering roots are in autonomous telemetry. Resku shows how we connect sensing, computation and communication in one system.</p>
+        </section>
+        <section class="system shell">
+            <p class="label">Resku architecture</p>
+            <h2>Signal paths</h2>
+            <div class="circuit">
+                <div class="schematic" role="group" aria-label="Explore a schematic of Resku. Select a component to read about it.">
+                    <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M100 55V110H300M500 55V110H300M300 55V300"/>
+                    </svg>
+                    <button aria-pressed="true">LiDAR</button>
+                    <button aria-pressed="false">Thermal</button>
+                    <button aria-pressed="false">Vitals</button>
+                    <button aria-pressed="false">Edge processor</button>
+                    <button aria-pressed="false">Radio mesh</button>
                 </div>
-                <canvas id="schematicCanvas"></canvas>
-            </div>
-
-            <div class="spec-grid">
-                <div class="spec-card">
-                    <h3>Silicon & FPGA Edge Compute</h3>
-                    <p>Low-power onboard processing running deterministic neural networks directly on the sensor node for zero-latency detection.</p>
-                </div>
-                <div class="spec-card">
-                    <h3>Sensor Fusion Architecture</h3>
-                    <p>Synchronizing high-density LiDAR point-clouds with LWIR thermal arrays to map occluded structural interiors in real-time.</p>
-                </div>
-                <div class="spec-card">
-                    <h3>Tactical Mesh Networking</h3>
-                    <p>Ad-hoc peer-to-peer RF relays maintaining continuous biometric and spatial telemetry streams deep inside reinforced concrete buildings.</p>
+                <div aria-live="polite" class="readout">
+                    <div><h3>LiDAR mapping</h3><p>Laser range measurements form a cloud of points. Simultaneous localization and mapping (SLAM) uses those points to estimate the sensor’s position as it builds a map.</p></div>
+                    <div><h3>Thermal sensing</h3><p>Long-wave infrared sensors register heat patterns. Aligning these readings with the spatial map gives each heat source a location.</p></div>
+                    <div><h3>Responder telemetry</h3><p>The biometric sensor bus carries vital signs. These readings add context to measurements of a responder’s surroundings and exposure.</p></div>
+                    <div><h3>Edge processing</h3><p>An onboard field-programmable gate array (FPGA) processes sensor data locally, so the device can interpret readings without a cloud connection.</p></div>
+                    <div><h3>Radio mesh</h3><p>Radio nodes relay spatial and biometric data between peers, giving readings another route when a wall blocks a direct link.</p></div>
                 </div>
             </div>
-        </div>
+        </section>
+        <section class="approach shell">
+            <div>
+                <p class="label">Design constraints</p>
+                <h2>Working indoors</h2>
+                <a class="line-link" href="Products/resku.html">View Resku <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+            </div>
+            <div class="rows">
+                <details>
+                    <summary>Limited visibility</summary>
+                    <p>A thermal image shows differences in temperature. LiDAR adds distance and shape. Aligning the two helps place a heat source in the context of a room.</p>
+                </details>
+                <details>
+                    <summary>No GPS fix</summary>
+                    <p>Mapping an interior requires a local frame of reference. The system compares successive scans to estimate movement relative to walls and other features.</p>
+                </details>
+                <details>
+                    <summary>Intermittent connectivity</summary>
+                    <p>Processing data on the device reduces the need to send raw measurements over a radio connection. Mesh networking lets nearby devices pass messages along.</p>
+                </details>
+            </div>
+        </section>
     </main>
-
-    <footer>
-        <div class="container footer-container">
-            <img src="Images/banuText.png" alt="banû logo" class="footer-logo">
-            <p>&copy; 2026 banû. All rights reserved.</p>
+    <footer class="shell" id="contact">
+        <p class="label">Contact</p>
+        <h2>Get in touch</h2>
+        <p>Reach banû through Clove Robotics.</p>
+        <a class="line-link" href="mailto:hello@cloverobots.com?subject=ban%C3%BB">hello@cloverobots.com <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+        <div class="baseline">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="banû home">
+                    <img src="Images/mark.png" width="360" height="511" alt="">banû
+                </a>
+                <a class="endorsement" href="https://cloverobots.com/" aria-label="a Clove company">
+                    a <img src="Images/clove-wordmark-ink-mono.svg" alt="Clove"> company
+                </a>
+            </div>
+            <a href="#top">Back to top <svg class="arrow up" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

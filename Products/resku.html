@@ -1,79 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resku Specifications | banû</title>
-    <link rel="icon" type="image/png" href="../Images/banuFavicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resku — banû</title>
+    <meta name="description" content="Resku combines indoor mapping, thermal sensing and responder telemetry for rescue operations.">
+    <link rel="icon" href="../Images/mark-cyan.png" type="image/png">
     <link rel="stylesheet" href="../style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../script.js" defer></script>
 </head>
-<body>
-
-    <header>
-        <div class="nav-container">
-            <a href="../index.html" class="logo-link">
-                <img src="../Images/banuText.png" alt="banû logo" class="logo-img">
-            </a>
-            <nav class="nav-links">
-                <a href="../index.html">Overview</a>
-                <a href="../innovations.html">Innovations</a>
-                <a href="../engineering.html">Engineering</a>
-            </nav>
-        </div>
+<body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="bar shell">
+        <a class="brand" href="../index.html" aria-label="banû home">
+            <img src="../Images/mark.png" width="360" height="511" alt="">banû
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+        <nav id="nav" aria-label="Main">
+            <a href="../index.html#about">About</a>
+            <a href="../innovations.html">Initiatives</a>
+            <a href="../index.html#approach">Approach</a>
+        </nav>
+        <a class="contact" href="#contact">Get in touch <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
     </header>
-
-    <main class="page-header">
-        <div class="container" style="max-width: 1000px;">
-            <a href="../innovations.html" style="color: #4898ab; text-decoration: none; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; display: inline-block;">&larr; Back to Systems</a>
-            
-            <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
-                <img src="../Images/reskuLogo.png" alt="Resku Logo" style="height: 50px; width: auto;">
-                <div>
-                    <span class="system-tag" style="margin-bottom: 0.25rem;">Tactical Response Hardware</span>
-                    <h1 style="font-size: 3rem; margin: 0; color: #ffffff;">Resku</h1>
+    <main id="main">
+        <section class="project detail shell">
+            <div>
+                <a class="line-link" href="../innovations.html">Initiatives <svg class="arrow left" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+                <h1>Resku</h1>
+                <p>Resku is a rescue system for structural fires and collapsed buildings. It combines a 3D map of the interior with heat patterns and readings from the people moving through it.</p>
+                <a class="line-link" href="#architecture">System architecture <svg class="arrow down" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+            </div>
+            <figure class="scan">
+                <img loading="lazy" src="../Images/interior.webp" alt="Point cloud illustration of a staircase and mezzanine inside an industrial building">
+                <figcaption>Conceptual LiDAR visualization</figcaption>
+            </figure>
+        </section>
+        <section class="system shell" id="architecture">
+            <p class="label">Resku architecture</p>
+            <h2>Signal paths</h2>
+            <div class="circuit">
+                <div class="schematic" role="group" aria-label="Explore a schematic of Resku. Select a component to read about it.">
+                    <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M100 55V110H300M500 55V110H300M300 55V300"/>
+                    </svg>
+                    <button aria-pressed="true">LiDAR</button>
+                    <button aria-pressed="false">Thermal</button>
+                    <button aria-pressed="false">Vitals</button>
+                    <button aria-pressed="false">Edge processor</button>
+                    <button aria-pressed="false">Radio mesh</button>
+                </div>
+                <div aria-live="polite" class="readout">
+                    <div><h3>LiDAR mapping</h3><p>Laser range measurements form a cloud of points. Simultaneous localization and mapping (SLAM) uses those points to estimate the sensor’s position as it builds a map.</p></div>
+                    <div><h3>Thermal sensing</h3><p>Long-wave infrared sensors register heat patterns. Aligning these readings with the spatial map gives each heat source a location.</p></div>
+                    <div><h3>Responder telemetry</h3><p>The biometric sensor bus carries vital signs. These readings add context to measurements of a responder’s surroundings and exposure.</p></div>
+                    <div><h3>Edge processing</h3><p>An onboard field-programmable gate array (FPGA) processes sensor data locally, so the device can interpret readings without a cloud connection.</p></div>
+                    <div><h3>Radio mesh</h3><p>Radio nodes relay spatial and biometric data between peers, giving readings another route when a wall blocks a direct link.</p></div>
                 </div>
             </div>
-
-            <p style="color: #94a3b8; font-size: 1.15rem; margin-bottom: 3rem; font-weight: 300; line-height: 1.7;">
-                Resku resolves communication and spatial blind spots in structural fires and collapsed buildings. By combining high-density LiDAR SLAM with localized thermal fusion and biometric monitoring, Resku maintains operational awareness in zero-visibility zones.
-            </p>
-
-            <div class="diagram-container">
-                <div class="diagram-header">
-                    <span class="diagram-title">Resku // Hardware Breadboard & Sensor Architecture</span>
-                    <span class="diagram-title" style="color: #4898ab;">Live Telemetry Active</span>
-                </div>
-                <canvas id="schematicCanvas"></canvas>
-            </div>
-
-            <div class="spec-grid">
-                <div class="spec-card">
-                    <h3>LiDAR Spatial SLAM</h3>
-                    <p>Constructs centimeter-grade 3D point-cloud interior models without relying on GPS or external network infrastructure.</p>
-                </div>
-                <div class="spec-card">
-                    <h3>Thermal Sensor Fusion</h3>
-                    <p>Edge-processed computer vision separates human heat signatures through dense smoke and structural debris.</p>
-                </div>
-                <div class="spec-card">
-                    <h3>Responder Telemetry</h3>
-                    <p>Tracks live core vitals and environmental exposure thresholds to alert incident commanders prior to exhaustion.</p>
-                </div>
-            </div>
-
-        </div>
+        </section>
+        <div class="next shell"><a class="line-link" href="../engineering.html">Engineering at banû <svg class="arrow right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
     </main>
-
-    <footer>
-        <div class="container footer-container">
-            <img src="../Images/banuText.png" alt="banû logo" class="footer-logo">
-            <p>&copy; 2026 banû. All rights reserved.</p>
+    <footer class="shell" id="contact">
+        <p class="label">Contact</p>
+        <h2>Get in touch</h2>
+        <p>Reach banû through Clove Robotics.</p>
+        <a class="line-link" href="mailto:hello@cloverobots.com?subject=ban%C3%BB">hello@cloverobots.com <svg class="arrow out" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+        <div class="baseline">
+            <div class="footer-brand">
+                <a class="brand" href="../index.html" aria-label="banû home">
+                    <img src="../Images/mark.png" width="360" height="511" alt="">banû
+                </a>
+                <a class="endorsement" href="https://cloverobots.com/" aria-label="a Clove company">
+                    a <img src="../Images/clove-wordmark-ink-mono.svg" alt="Clove"> company
+                </a>
+            </div>
+            <a href="#top">Back to top <svg class="arrow up" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
         </div>
     </footer>
-
-    <script src="../script.js"></script>
 </body>
 </html>

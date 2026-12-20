@@ -1,75 +1,87 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Interactive Hardware Schematic & Breadboard Node Generator for Engineering @ banû
-    const canvas = document.getElementById('schematicCanvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = canvas.offsetWidth;
-        let height = canvas.height = 400;
+const menu = document.querySelector('.menu');
+const navigation = document.querySelector('#nav');
 
-        window.addEventListener('resize', () => {
-            width = canvas.width = canvas.offsetWidth;
-            height = canvas.height = 400;
-        });
+function toggleMenu(open) {
+    navigation.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+}
 
-        const nodes = [
-            { x: width * 0.15, y: height * 0.3, label: "LiDAR SLAM Array" },
-            { x: width * 0.5, y: height * 0.2, label: "FPGA Edge Processor" },
-            { x: width * 0.85, y: height * 0.3, label: "Thermal Sensor Fusion" },
-            { x: width * 0.3, y: height * 0.75, label: "Biometric Telemetry Bus" },
-            { x: width * 0.7, y: height * 0.75, label: "Encrypted Radio Mesh" }
-        ];
+menu.addEventListener('click', () => {
+    toggleMenu(!navigation.classList.contains('open'));
+});
 
-        let pulse = 0;
+function closeOutsideMenu(event) {
+    if (navigation.classList.contains('open') && event.target !== menu && !navigation.contains(event.target)) {
+        toggleMenu(false);
+    }
+}
 
-        function drawSchematic() {
-            ctx.clearRect(0, 0, width, height);
+navigation.addEventListener('click', () => toggleMenu(false));
+document.addEventListener('click', closeOutsideMenu);
+document.addEventListener('focusin', closeOutsideMenu);
 
-            // Grid lines
-            ctx.strokeStyle = 'rgba(72, 152, 171, 0.08)';
-            ctx.lineWidth = 1;
-            const gridSize = 40;
-            for (let x = 0; x < width; x += gridSize) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
-            }
-            for (let y = 0; y < height; y += gridSize) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
-            }
-
-            // Circuit traces
-            ctx.strokeStyle = '#4898ab';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(nodes[0].x, nodes[0].y); ctx.lineTo(nodes[1].x, nodes[1].y);
-            ctx.moveTo(nodes[1].x, nodes[1].y); ctx.lineTo(nodes[2].x, nodes[2].y);
-            ctx.moveTo(nodes[0].x, nodes[0].y); ctx.lineTo(nodes[3].x, nodes[3].y);
-            ctx.moveTo(nodes[2].x, nodes[2].y); ctx.lineTo(nodes[4].x, nodes[4].y);
-            ctx.moveTo(nodes[3].x, nodes[3].y); ctx.lineTo(nodes[4].x, nodes[4].y);
-            ctx.stroke();
-
-            // Active pulsing nodes
-            pulse += 0.05;
-            const pulseRadius = 5 + Math.sin(pulse) * 3;
-
-            nodes.forEach(node => {
-                ctx.strokeStyle = '#90d46c';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.arc(node.x, node.y, 14 + pulseRadius, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.fillStyle = '#90d46c';
-                ctx.beginPath();
-                ctx.arc(node.x, node.y, 4.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#e2e8f0';
-                ctx.font = '12px Inter, monospace';
-                ctx.fillText(node.label, node.x - 55, node.y - 22);
-            });
-
-            requestAnimationFrame(drawSchematic);
-        }
-
-        drawSchematic();
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('open')) {
+        toggleMenu(false);
+        menu.focus();
     }
 });
+
+const study = document.querySelector('.study');
+if (study) {
+    const images = study.querySelectorAll('img');
+    const controls = document.querySelector('.controls');
+    const number = controls.querySelector('.number');
+    const title = controls.querySelector('.title');
+    const [previous, next] = controls.querySelectorAll('button');
+    let current = 0;
+
+    function changeStudy(step) {
+        images[current].hidden = true;
+        images[current].classList.remove('enter');
+        current = (current + step + images.length) % images.length;
+        images[current].hidden = false;
+        images[current].classList.add('enter');
+        number.textContent = 'Fig. ' + String(current + 1).padStart(2, '0');
+        title.textContent = images[current].dataset.title;
+    }
+
+    controls.hidden = false;
+    previous.addEventListener('click', () => changeStudy(-1));
+    next.addEventListener('click', () => changeStudy(1));
+    controls.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') changeStudy(-1);
+        if (event.key === 'ArrowRight') changeStudy(1);
+    });
+
+    let start;
+    study.addEventListener('pointerdown', event => {
+        if (!event.isPrimary) return;
+        study.setPointerCapture(event.pointerId);
+        start = event.clientX;
+    });
+    study.addEventListener('pointerup', event => {
+        if (!event.isPrimary || !study.hasPointerCapture(event.pointerId)) return;
+        const distance = event.clientX - start;
+        if (Math.abs(distance) > 40) changeStudy(distance < 0 ? 1 : -1);
+    });
+}
+
+const diagram = document.querySelector('.schematic');
+if (diagram) {
+    const nodes = diagram.querySelectorAll('button');
+    const descriptions = document.querySelectorAll('.readout > div');
+
+    function selectNode(index) {
+        nodes.forEach((node, position) => {
+            node.setAttribute('aria-pressed', String(position === index));
+            descriptions[position].hidden = position !== index;
+        });
+    }
+
+    nodes.forEach((node, index) => {
+        node.addEventListener('click', () => selectNode(index));
+    });
+    selectNode(0);
+}
