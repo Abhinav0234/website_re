@@ -7,8 +7,8 @@
   <meta name="description" content="Banu is a technology idea accelerator within Clove Robotics. We explore ideas across disciplines and build prototypes to test them.">
   <meta name="theme-color" content="#080808">
   <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="imprint.css">
-  <script src="imprint.js" defer></script>
+  <link rel="stylesheet" href="imprint.css?v=0ea233bdeac3">
+  <script src="imprint.js?v=e1f682eaeb3d" defer></script>
 </head>
 <body id="top">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,18 +29,18 @@
       </nav>
     </div>
   </header>
+  <canvas id="imprint" aria-hidden="true"></canvas>
   <main id="main">
     <section class="hero wrap" aria-labelledby="motto">
       <div class="intro">
-        <h1 id="motto">Building<br> what’s next</h1>
+        <h1 id="motto" aria-label="Building what's next"><span class="line"><span>Building</span></span> <span class="line"><span>what’s next</span></span></h1>
         <p>Banu is a technology idea accelerator<br> within Clove Robotics.</p>
       </div>
-      <canvas id="imprint" aria-hidden="true"></canvas>
       <a class="scroll" href="#about"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>Scroll to explore</a>
     </section>
 
     <section class="about wrap split" id="about" aria-labelledby="about-title">
-      <div class="about-side"><h2 class="label" id="about-title">About Banu</h2><canvas id="transition" aria-hidden="true"></canvas></div>
+      <div class="about-side"><h2 class="label" id="about-title">About Banu</h2><div id="transition" aria-hidden="true"></div></div>
       <div>
         <p class="statement">We bring ideas from different fields together and build prototypes to see what works.</p>
         <div class="about-copy">
@@ -51,30 +51,39 @@
       </div>
     </section>
 
-    <section class="method wrap" id="approach" aria-labelledby="approach-title">
-      <h2 class="label" id="approach-title">Approach</h2>
-      <div class="method-grid">
-        <div class="method-art">
-          <h3>From idea<br>to prototype</h3>
-          <canvas id="process" aria-hidden="true"></canvas>
+    <section class="method" id="approach" aria-labelledby="approach-title">
+      <div class="method-frame wrap">
+        <div class="method-head">
+          <h2 class="label" id="approach-title">Approach</h2>
+          <span>From idea to prototype</span>
+          <a href="#initiatives" class="jump">Initiatives <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="steps">
-          <details name="step" open>
-            <summary><span>01</span>Find the question</summary>
+        <div class="method-grid">
+          <div id="process" aria-hidden="true"></div>
+          <div class="stages">
+          <div class="stage" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+            <h3 aria-label="Find the question"><span class="line"><span>Find the</span></span> <span class="line"><span>question</span></span></h3>
             <p>Start with someone trying to do something difficult. What gets in the way? Narrow the problem until there’s a question we can answer with a test.</p>
-          </details>
-          <details name="step">
-            <summary><span>02</span>Test the assumption</summary>
+          </div>
+          <div class="stage" role="tabpanel" id="step-02" aria-labelledby="tab-02">
+            <h3 aria-label="Test the assumption"><span class="line"><span>Test the</span></span> <span class="line"><span>assumption</span></span></h3>
             <p>Identify what has to be true for the idea to work. If the design depends on a calculation running on a small device, try it on that device first.</p>
-          </details>
-          <details name="step">
-            <summary><span>03</span>Build a prototype</summary>
+          </div>
+          <div class="stage" role="tabpanel" id="step-03" aria-labelledby="tab-03">
+            <h3 aria-label="Build a prototype"><span class="line"><span>Build a</span></span> <span class="line"><span>prototype</span></span></h3>
             <p>Connect the parts in a working model. A prototype lets us see where the pieces interact in ways we couldn’t predict from separate tests.</p>
-          </details>
-          <details name="step">
-            <summary><span>04</span>Learn from the limits</summary>
+          </div>
+          <div class="stage" role="tabpanel" id="step-04" aria-labelledby="tab-04">
+            <h3 aria-label="Learn from the limits"><span class="line"><span>Learn from</span></span> <span class="line"><span>the limits</span></span></h3>
             <p>Change the conditions, one at a time. The gap between what we expected and what we observed tells us what to refine, revisit or set aside.</p>
-          </details>
+          </div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Our approach">
+          <button type="button" role="tab" id="tab-01" aria-controls="step-01" aria-label="Find the question" aria-selected="true" tabindex="0"><span>01</span>Question</button>
+          <button type="button" role="tab" id="tab-02" aria-controls="step-02" aria-label="Test the assumption" aria-selected="false" tabindex="-1"><span>02</span>Test</button>
+          <button type="button" role="tab" id="tab-03" aria-controls="step-03" aria-label="Build a prototype" aria-selected="false" tabindex="-1"><span>03</span>Prototype</button>
+          <button type="button" role="tab" id="tab-04" aria-controls="step-04" aria-label="Learn from the limits" aria-selected="false" tabindex="-1"><span>04</span>Learn</button>
         </div>
       </div>
     </section>
@@ -89,12 +98,15 @@
           <a class="link" href="#resku" aria-haspopup="dialog">Explore Resku <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <figure>
+          <a class="scan" href="#resku" aria-label="View Resku system architecture" aria-haspopup="dialog">
           <img src="assets/interior.webp" width="1200" height="800" alt="A point cloud showing stairs and a mezzanine inside a building">
+            <span class="scan-pointer" aria-hidden="true"><svg class="icon ne"><use href="#arrow"/></svg></span>
+          </a>
           <figcaption>Conceptual LiDAR visualization</figcaption>
         </figure>
       </article>
       <div class="questions split">
-        <h3>Open questions</h3>
+        <div class="question-title"><h3>Open questions</h3><div id="signal" aria-hidden="true"></div></div>
         <div>
           <p>Ideas for future experiments</p>
           <dl>
@@ -112,7 +124,6 @@
   <footer aria-label="Banu contact">
     <div class="signoff">
       <div class="seal">
-        <canvas id="close-mark" aria-hidden="true"></canvas>
         <img src="assets/mark.png" width="360" height="511" alt="Banu">
       </div>
       <p>Building what’s next</p>
@@ -137,6 +148,7 @@
     <article class="detail wrap">
       <div class="detail-intro">
         <h2 id="resku-title">Resku</h2>
+        <img class="detail-image" alt="Conceptual LiDAR view of an indoor stairway" width="1200" height="800">
         <p>In a structural fire or a collapsed building, a responder may have little visibility, no GPS signal and an unreliable connection to the team outside.</p>
         <p>Resku explores how to build a local map as a responder moves, then place thermal readings and responder data in the same frame of reference.</p>
       </div>
@@ -144,7 +156,7 @@
         <h3 class="label">System architecture</h3>
         <svg class="diagram" viewBox="0 0 500 220" role="img" aria-label="LiDAR, thermal and vital signs feed the edge processor, which connects to the radio mesh.">
           <g fill="none" stroke="currentColor" stroke-width="1.25">
-            <path d="M95 32h38q24 0 24 24v30q0 24 24 24h34M95 110h120M95 188h38q24 0 24-24v-30q0-24 24-24M349 110h36"/>
+            <path pathLength="1" d="M95 32h38q24 0 24 24v30q0 24 24 24h34M95 110h120M95 188h38q24 0 24-24v-30q0-24 24-24M349 110h36"/>
           </g>
           <circle cx="157" cy="110" r="5" fill="var(--accent)"/>
           <text x="0" y="38">LiDAR</text><text x="0" y="116">Thermal</text><text x="0" y="194">Vitals</text>
